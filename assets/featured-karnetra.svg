@@ -1,126 +1,82 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 280" width="1200" height="280" fill="none">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 248" width="1200" height="248" fill="none">
   <defs>
-    <linearGradient id="kBg" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0B1320"/>
-      <stop offset="100%" stop-color="#12263A"/>
-    </linearGradient>
-    <linearGradient id="kBorder" x1="0" y1="0" x2="1200" y2="280" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#2F8F83" stop-opacity="0.6"/>
-      <stop offset="50%" stop-color="#23354D"/>
-      <stop offset="100%" stop-color="#E8A317" stop-opacity="0.5"/>
-    </linearGradient>
-    <linearGradient id="scanSweep" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0"/>
-      <stop offset="50%" stop-color="#2DD4BF" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.9"/>
-    </linearGradient>
-    <pattern id="mapGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <path d="M 24 0 L 0 0 0 24" stroke="#1E334B" stroke-width="0.8"/>
-    </pattern>
-    <clipPath id="mapClip">
-      <rect x="760" y="28" width="406" height="224" rx="12"/>
+    <clipPath id="cardClip">
+      <rect x="0.75" y="0.75" width="1198.5" height="246.5" rx="12"/>
+    </clipPath>
+    <clipPath id="insetMapClip">
+      <rect x="756" y="24" width="420" height="200" rx="8"/>
     </clipPath>
     <style>
-      .sans { font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif; }
-      .mono { font-family: 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-
-      @keyframes scanY {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(188px); }
-      }
-      @keyframes blinkAlert {
-        0%, 100% { opacity: 0.95; }
-        50% { opacity: 0.45; }
-      }
-      .scanner { animation: scanY 4.5s ease-in-out infinite; }
-      .alert-poly { animation: blinkAlert 2s ease-in-out infinite; }
+      .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace; }
     </style>
   </defs>
 
-  <rect x="2" y="2" width="1196" height="276" rx="16" fill="url(#kBg)" stroke="url(#kBorder)" stroke-width="1.5"/>
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="1200" height="248" fill="#0d1117"/>
 
-  <!-- Left Content -->
-  <g transform="translate(42, 36)">
-    <rect x="0" y="0" width="154" height="24" rx="12" fill="#132A3E" stroke="#2F8F83" stroke-width="1"/>
-    <circle cx="14" cy="12" r="3.5" fill="#2DD4BF"/>
-    <text x="26" y="16" class="mono" font-size="10.5" font-weight="700" letter-spacing="0.8" fill="#5EEAD4">FLAGSHIP PROJECT</text>
-
-    <text x="0" y="64" class="sans" font-size="30" font-weight="800" fill="#F8FAFC">
-      KarNetra <tspan font-weight="400" fill="#94A3B8" font-size="22">— Municipal GIS + AI</tspan>
+    <!-- Left Column -->
+    <text x="40" y="48" class="mono" font-size="12" fill="#2f8f83">
+      01 / FEATURED SYSTEM
     </text>
 
-    <text x="0" y="98" class="sans" font-size="14.5" fill="#CBD5E1">
-      Detects unassessed &amp; under-assessed properties from satellite/drone building
+    <text x="40" y="84" class="sans" font-size="26" font-weight="600" letter-spacing="-0.4" fill="#f0f6fc">
+      KarNetra
     </text>
-    <text x="0" y="119" class="sans" font-size="14.5" fill="#CBD5E1">
-      footprints, matches them to Hindi/English tax registers via PostGIS + fuzzy logic,
-    </text>
-    <text x="0" y="140" class="sans" font-size="14.5" fill="#CBD5E1">
-      and equips field inspectors with an offline-first PWA to verify flags on site.
+    <text x="164" y="84" class="sans" font-size="17" font-weight="400" fill="#6e7681">
+      Municipal Property Tax GIS + AI Platform
     </text>
 
-    <!-- Stack Pills -->
-    <g transform="translate(0, 166)">
-      <rect x="0" y="0" width="76" height="24" rx="5" fill="#0E1B2B" stroke="#233B54"/>
-      <text x="38" y="16" text-anchor="middle" class="mono" font-size="11" fill="#5EEAD4">FastAPI</text>
+    <text x="40" y="122" class="sans" font-size="14.5" fill="#8b949e">
+      Matches satellite and drone building footprints against municipal tax registers
+    </text>
+    <text x="40" y="144" class="sans" font-size="14.5" fill="#8b949e">
+      using PostGIS spatial joins, bilingual fuzzy matching, and an offline-first field PWA.
+    </text>
 
-      <rect x="84" y="0" width="76" height="24" rx="5" fill="#0E1B2B" stroke="#233B54"/>
-      <text x="122" y="16" text-anchor="middle" class="mono" font-size="11" fill="#5EEAD4">PostGIS</text>
+    <text x="40" y="186" class="mono" font-size="12.5" fill="#6e7681">
+      FastAPI · SQLAlchemy · PostGIS · Shapely · React · TypeScript · MapLibre GL
+    </text>
 
-      <rect x="168" y="0" width="76" height="24" rx="5" fill="#0E1B2B" stroke="#233B54"/>
-      <text x="206" y="16" text-anchor="middle" class="mono" font-size="11" fill="#5EEAD4">Shapely</text>
+    <text x="40" y="218" class="mono" font-size="12.5" fill="#8b949e">
+      github.com/anantkushwaha321/KarNetra →
+    </text>
 
-      <rect x="252" y="0" width="96" height="24" rx="5" fill="#0E1B2B" stroke="#233B54"/>
-      <text x="300" y="16" text-anchor="middle" class="mono" font-size="11" fill="#93C5FD">React + TS</text>
+    <!-- Right Column: Clean Cadastral Footprint Map Snippet -->
+    <g clip-path="url(#insetMapClip)">
+      <rect x="756" y="24" width="420" height="200" fill="#11161d"/>
 
-      <rect x="356" y="0" width="96" height="24" rx="5" fill="#0E1B2B" stroke="#233B54"/>
-      <text x="404" y="16" text-anchor="middle" class="mono" font-size="11" fill="#93C5FD">MapLibre</text>
+      <!-- Subtle street network -->
+      <path d="M 756 96 L 1176 78" stroke="#1b222c" stroke-width="6"/>
+      <path d="M 884 24 L 912 224" stroke="#1b222c" stroke-width="5"/>
+      <path d="M 1044 24 L 1028 224" stroke="#1b222c" stroke-width="4"/>
+      <path d="M 756 168 L 1176 154" stroke="#171d26" stroke-width="3"/>
 
-      <rect x="460" y="0" width="104" height="24" rx="5" fill="#0E1B2B" stroke="#233B54"/>
-      <text x="512" y="16" text-anchor="middle" class="mono" font-size="11" fill="#FCD34D">Offline PWA</text>
+      <!-- Parcel / Building Footprints -->
+      <!-- Matched (#2f8f83) -->
+      <polygon points="784,46 846,42 850,82 788,86" fill="#2f8f83" fill-opacity="0.22" stroke="#2f8f83" stroke-width="1.2"/>
+      <polygon points="930,40 1004,36 1008,76 934,80" fill="#2f8f83" fill-opacity="0.22" stroke="#2f8f83" stroke-width="1.2"/>
+      <polygon points="790,114 866,110 870,154 794,158" fill="#2f8f83" fill-opacity="0.22" stroke="#2f8f83" stroke-width="1.2"/>
+
+      <!-- Under-assessed (#d29922) -->
+      <polygon points="934,108 1006,104 1010,150 938,154" fill="#d29922" fill-opacity="0.20" stroke="#d29922" stroke-width="1.2"/>
+
+      <!-- Unassessed (#f85149) -->
+      <polygon points="1068,42 1138,38 1144,78 1072,82" fill="#f85149" fill-opacity="0.20" stroke="#f85149" stroke-width="1.2"/>
+      <polygon points="1058,104 1140,100 1146,150 1064,154" fill="#f85149" fill-opacity="0.20" stroke="#f85149" stroke-width="1.2"/>
+
+      <!-- Quiet bottom map legend -->
+      <rect x="756" y="192" width="420" height="32" fill="#0d1117" fill-opacity="0.92"/>
+      <line x1="756" y1="192" x2="1176" y2="192" stroke="#21262d" stroke-width="1"/>
+      <circle cx="778" cy="208" r="3" fill="#2f8f83"/>
+      <text x="788" y="212" class="mono" font-size="11" fill="#8b949e">Matched</text>
+      <circle cx="874" cy="208" r="3" fill="#d29922"/>
+      <text x="884" y="212" class="mono" font-size="11" fill="#8b949e">Under-assessed</text>
+      <circle cx="1016" cy="208" r="3" fill="#f85149"/>
+      <text x="1026" y="212" class="mono" font-size="11" fill="#8b949e">Unassessed</text>
     </g>
-
-    <text x="0" y="216" class="mono" font-size="12" fill="#2DD4BF">
-      github.com/anantkushwaha321/KarNetra  →
-    </text>
+    <rect x="756" y="24" width="420" height="200" rx="8" stroke="#21262d" stroke-width="1"/>
   </g>
 
-  <!-- Right Interactive-Style GIS Footprint Scanner Visual -->
-  <g clip-path="url(#mapClip)">
-    <rect x="760" y="28" width="406" height="224" rx="12" fill="#09111C"/>
-    <rect x="760" y="28" width="406" height="224" fill="url(#mapGrid)"/>
-
-    <!-- Stylized Ward Roads -->
-    <path d="M760 112 L1166 96" stroke="#1E3A5F" stroke-width="6"/>
-    <path d="M890 28 L918 252" stroke="#1E3A5F" stroke-width="5"/>
-    <path d="M1040 28 L1024 252" stroke="#1E3A5F" stroke-width="4"/>
-
-    <!-- Matched Buildings (#2F8F83 Teal) -->
-    <polygon points="790,54 848,50 852,92 794,96" fill="#2F8F83" fill-opacity="0.35" stroke="#2F8F83" stroke-width="1.5"/>
-    <polygon points="932,48 998,44 1002,86 936,90" fill="#2F8F83" fill-opacity="0.35" stroke="#2F8F83" stroke-width="1.5"/>
-    <polygon points="798,136 868,132 872,188 802,192" fill="#2F8F83" fill-opacity="0.35" stroke="#2F8F83" stroke-width="1.5"/>
-
-    <!-- Under-Assessed Building (#E8A317 Amber) -->
-    <polygon points="936,126 1004,122 1008,176 940,180" fill="#E8A317" fill-opacity="0.32" stroke="#E8A317" stroke-width="1.8"/>
-
-    <!-- Unassessed / Not In Register (#C8283D Crimson) -->
-    <polygon points="1068,52 1132,48 1138,94 1072,98" fill="#C8283D" fill-opacity="0.35" stroke="#C8283D" stroke-width="2" class="alert-poly"/>
-    <polygon points="1056,124 1134,120 1140,184 1062,188" fill="#C8283D" fill-opacity="0.35" stroke="#C8283D" stroke-width="2" class="alert-poly"/>
-
-    <!-- Animated GIS Scanner Sweep -->
-    <g class="scanner">
-      <rect x="760" y="28" width="406" height="32" fill="url(#scanSweep)"/>
-      <line x1="760" y1="60" x2="1166" y2="60" stroke="#2DD4BF" stroke-width="1.8"/>
-    </g>
-
-    <!-- Map Legend Bar -->
-    <rect x="774" y="212" width="378" height="28" rx="6" fill="#0B1320" fill-opacity="0.9" stroke="#1E334B"/>
-    <circle cx="792" cy="226" r="4" fill="#2F8F83"/>
-    <text x="802" y="230" class="mono" font-size="10.5" fill="#CBD5E1">Matched</text>
-    <circle cx="884" cy="226" r="4" fill="#E8A317"/>
-    <text x="894" y="230" class="mono" font-size="10.5" fill="#CBD5E1">Under-Assessed</text>
-    <circle cx="1020" cy="226" r="4" fill="#C8283D"/>
-    <text x="1030" y="230" class="mono" font-size="10.5" fill="#CBD5E1">Unassessed</text>
-  </g>
-  <rect x="760" y="28" width="406" height="224" rx="12" stroke="#233B54" stroke-width="1.2"/>
+  <rect x="0.75" y="0.75" width="1198.5" height="246.5" rx="12" stroke="#21262d" stroke-width="1.5"/>
 </svg>
